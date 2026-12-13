@@ -5,7 +5,7 @@ description: Search the live Resume Booster Job Board for a person, re-check tha
 
 # Find jobs on the board, and help the person apply
 
-Every tool below answers with no key: `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth`, `apply_myself`. Order of calls, and why:
+Every tool below answers with no key: `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth`, `apply_myself`, `create_job_alert`. Order of calls, and why:
 
 1. `search_jobs` with the role read from the person's words, or from a CV the person confirms, given in this conversation or kept in its project or memory (never invented). Put the place in `location`, not in `query`, and send job titles and places, never CV text. Read its disclosures (`ignoredFilters`, `countUnavailable`) back to them. With no key, a search is one page of 10 rows, to offset 200.
 2. `check_jobs_open` on the shortlist (up to 50 ids a call with no key) before reading it in full — it answers from the board's index, not the employer's site at that instant, and names that basis.

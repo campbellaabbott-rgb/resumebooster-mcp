@@ -55,9 +55,10 @@ test("mcp.config.json is internally consistent", () => {
   assert.match(C.version, /^\d+\.\d+\.\d+$/);
   const names = C.tools.map((t) => t.name);
   assert.equal(new Set(names).size, names.length, "duplicate tool");
-  for (const t of C.tools) assert.ok(["read", "paid", "apply"].includes(t.tier), t.name);
+  // "alert" since agent-mcp.2026-12-12.1: create_job_alert writes a pending sign-up, nothing else, and needs no key.
+  for (const t of C.tools) assert.ok(["read", "paid", "apply", "alert"].includes(t.tier), t.name);
   for (const a of C.anonTools) assert.ok(names.includes(a), `unkeyed tool ${a} is not a tool`);
-  for (const a of C.anonTools) assert.equal(C.tools.find((t) => t.name === a).tier, "read", "an unkeyed tool is a read tool");
+  for (const a of C.anonTools) assert.ok(["read", "alert"].includes(C.tools.find((t) => t.name === a).tier), `unkeyed tool ${a} is a read or alert tool`);
   assert.ok(!C.tools.some((t) => t.tier === "apply"), "the apply tier is retired on the server (RETIRED_TOOLS); build.mjs refuses to print it");
   assert.ok(C.anonCaps.otherPerConnection < C.anonCaps.shares.other && C.anonCaps.shares.other < C.anonCaps.overallPerDay);
   assert.ok(C.anonCaps.chatgptPerPerson < C.anonCaps.shares.chatgpt);

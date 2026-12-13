@@ -6,7 +6,7 @@ You are configuring a REMOTE MCP server. There is nothing to download, build or 
 - Transport: Streamable HTTP (one POST per JSON-RPC message, no session to keep)
 - URL: https://bwhdazbotpblihdxcmho.supabase.co/functions/v1/agent-mcp — paste it exactly (it also answers with `/mcp` appended, but needs nothing added)
 - Server name to register: resumebooster
-- Optional credential: an environment variable `RESUMEBOOSTER_KEY` holding a `rb_live_...` key. A key belongs in the host's own secret store, its prompt, or its user-level config file (the blocks below name each); never in a committed file, a URL, a badge, a base64 config or a log. If the person has none, register the server with no header — board_stats, search_jobs, search, fetch, get_job, get_jobs, check_jobs_open, employer_hiring_record, employer_growth and apply_myself answer unkeyed.
+- Optional credential: an environment variable `RESUMEBOOSTER_KEY` holding a `rb_live_...` key. A key belongs in the host's own secret store, its prompt, or its user-level config file (the blocks below name each); never in a committed file, a URL, a badge, a base64 config or a log. If the person has none, register the server with no header — board_stats, search_jobs, search, fetch, get_job, get_jobs, check_jobs_open, employer_hiring_record, employer_growth, apply_myself and create_job_alert answer unkeyed.
 
 ## Steps
 
@@ -17,7 +17,7 @@ You are configuring a REMOTE MCP server. There is nothing to download, build or 
 
 ## Sign-in from chat apps (a rule, not today's state)
 
-Claude and ChatGPT have no field for a key. They sign you in instead — but only while the server's sign-in service is switched on. When it is off, a tool that needs your account answers in words (no Connect card), and `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth` and `apply_myself` still answer. Today's state: press **Test the server** on https://resumebooster.work/agents, or run
+Claude and ChatGPT have no field for a key. They sign you in instead — but only while the server's sign-in service is switched on. When it is off, a tool that needs your account answers in words (no Connect card), and `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth`, `apply_myself` and `create_job_alert` still answer. Today's state: press **Test the server** on https://resumebooster.work/agents, or run
 
     curl -s -X POST https://bwhdazbotpblihdxcmho.supabase.co/functions/v1/agent-mcp -H 'content-type: application/json' -H 'mcp-protocol-version: 2025-06-18' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"0"}}}' | jq '.result._meta["work.resumebooster/sign-in"].state'
 
@@ -114,7 +114,7 @@ Claude (claude.ai, Claude Desktop) and ChatGPT have no config file: the person a
 
 ## What the tools are
 
-Unkeyed (no key at all): `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth`, `apply_myself`. Any free key adds: `key_status`, `debug_search` (`tools/list` never shows `debug_search`; it answers on a key).
+Unkeyed (no key at all): `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth`, `apply_myself`, `create_job_alert`. Any free key adds: `key_status`, `debug_search` (`tools/list` never shows `debug_search`; it answers on a key).
 A key whose email address was confirmed adds: `fit_resume`.
 
 Every tool that takes a job (`get_job`, `get_jobs`, `fetch`, `check_jobs_open` and `apply_myself`) takes its id or the posting's link: a `https://resumebooster.work/jobs?job=<id>` link, a `https://resumebooster.work/jobs/posting/` page, or the employer's own Greenhouse, Lever or Ashby posting link.
@@ -141,4 +141,4 @@ An AI helping someone apply follows the server's own rules, word for word: (1) n
 - "fit_resume needs a key whose email address was confirmed" — The free scorings are for a key that came through the emailed link, or an account that has proven its mailbox — the same rule as POST /v1/fit. Get a free key at https://resumebooster.work/data-api: we email you a link, and the key it issues scores 25 times a day.
 - "That is not a job id from this board." — You passed a title, or a link that names no posting the board can read. Use the id from a search, e.g. `greenhouse:acme:12345`, or the posting's link: a `https://resumebooster.work/jobs?job=<id>` link, a `https://resumebooster.work/jobs/posting/` page, or the employer's own Greenhouse, Lever or Ashby posting link.
 - "This is an MCP server for AI agents, not a web page" — You opened the address like a web page. Nothing is wrong. Paste it into your agent; the how-to is https://resumebooster.work/agents.
-- "Sign in to use this tool" (while sign-in is on) — A tool that needs a key was called with none (HTTP 401 from a script or curl). Send `Authorization: Bearer <key>` (free at https://resumebooster.work/data-api), or call one of `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth` and `apply_myself`.
+- "Sign in to use this tool" (while sign-in is on) — A tool that needs a key was called with none (HTTP 401 from a script or curl). Send `Authorization: Bearer <key>` (free at https://resumebooster.work/data-api), or call one of `board_stats`, `search_jobs`, `search`, `fetch`, `get_job`, `get_jobs`, `check_jobs_open`, `employer_hiring_record`, `employer_growth`, `apply_myself` and `create_job_alert`.

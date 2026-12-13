@@ -79,6 +79,10 @@
       "tier": "read"
     },
     {
+      "name": "create_job_alert",
+      "tier": "alert"
+    },
+    {
       "name": "key_status",
       "tier": "read"
     },
@@ -109,7 +113,8 @@
     "check_jobs_open",
     "employer_hiring_record",
     "employer_growth",
-    "apply_myself"
+    "apply_myself",
+    "create_job_alert"
   ],
   "neverListed": [
     "debug_search"
